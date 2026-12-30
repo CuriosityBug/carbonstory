@@ -1,0 +1,537 @@
+{
+  "title": "Who owns the carbon?",
+  "version": "1.0",
+  "date": "2026-12-30",
+  "language": "en-IN",
+  "assumptions": [
+    "All stories, prices and contracts are fictional. Apply operational control to independent organisations.",
+    "Classify only the named emissions. Each organisation keeps its own inventory. Adding both perspectives would count the same emissions twice.",
+    "A and B refer to the same physical event. Ask both questions before showing the discussion prompt and takeaway.",
+    "The GHG Protocol supplies the rules. The examples apply those rules and have been reviewed for the prototype. Excel edits require a fresh JSON export."
+  ],
+  "choices": [
+    1,
+    2,
+    3
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "scope": 1,
+      "category": null,
+      "title": "Direct emissions",
+      "rule": "The organisation controls the source that burns the fuel.",
+      "section": "Corporate Standard, chapters 3 and 4",
+      "url": "https://ghgprotocol.org/corporate-standard"
+    },
+    {
+      "id": "R2",
+      "scope": 2,
+      "category": null,
+      "title": "Purchased energy",
+      "rule": "The organisation consumes electricity generated elsewhere. Scope 2 also covers purchased steam, heating and cooling.",
+      "section": "Scope 2 Guidance",
+      "url": "https://ghgprotocol.org/scope-2-guidance"
+    },
+    {
+      "id": "R31",
+      "scope": 3,
+      "category": 1,
+      "title": "Purchased goods and services",
+      "rule": "Include supplier production up to the factory gate for ordinary purchases. Separate capital assets and inbound freight.",
+      "section": "Category 1, p. 20",
+      "url": "https://ghgprotocol.org/sites/default/files/2022-12/Chapter1.pdf"
+    },
+    {
+      "id": "R32",
+      "scope": 3,
+      "category": 2,
+      "title": "Capital goods",
+      "rule": "Count production of a fixed asset in full in the acquisition year. Follow the buyer’s accounting treatment.",
+      "section": "Category 2, pp. 36–37",
+      "url": "https://ghgprotocol.org/sites/default/files/2022-12/Chapter2.pdf"
+    },
+    {
+      "id": "R34",
+      "scope": 3,
+      "category": 4,
+      "title": "Upstream transportation and distribution",
+      "rule": "Include transport from direct suppliers and purchased third-party freight or storage, including paid outbound delivery.",
+      "section": "Category 4, pp. 49–50",
+      "url": "https://ghgprotocol.org/sites/default/files/2022-12/Chapter4.pdf"
+    },
+    {
+      "id": "R39",
+      "scope": 3,
+      "category": 9,
+      "title": "Downstream transportation and distribution",
+      "rule": "The seller includes onward delivery of sold products when it neither purchases the service nor controls the vehicle.",
+      "section": "Category 9, p. 102",
+      "url": "https://ghgprotocol.org/sites/default/files/2022-12/Chapter9.pdf"
+    },
+    {
+      "id": "R311",
+      "scope": 3,
+      "category": 11,
+      "title": "Use of sold products",
+      "rule": "Estimate lifetime direct use of the year’s sales, including fuel combustion and electricity consumed by appliances.",
+      "section": "Category 11, pp. 113–115",
+      "url": "https://ghgprotocol.org/sites/default/files/2022-12/Chapter11.pdf"
+    }
+  ],
+  "journeys": [
+    {
+      "id": "T",
+      "title": "The ₹799 T-shirt",
+      "activities": [
+        {
+          "id": "T01",
+          "title": "Pressing the shirts",
+          "scene": "A Tiruppur factory burns gas in its own steam boiler to press shirts. An online retailer buys the finished shirts for resale.",
+          "focus": "boiler exhaust",
+          "perspectives": [
+            {
+              "id": "T01A",
+              "role": "Garment factory",
+              "question": "You report for the garment factory. Which scope covers the boiler exhaust?",
+              "scope": 1,
+              "category": null,
+              "why": "You run the boiler and burn the gas on site.",
+              "ruleId": "R1"
+            },
+            {
+              "id": "T01B",
+              "role": "Online retailer",
+              "question": "You report for the online retailer. Which scope covers the boiler exhaust?",
+              "scope": 3,
+              "category": 1,
+              "why": "You buy the finished shirts. Their production includes the steam used for pressing.",
+              "ruleId": "R31"
+            }
+          ],
+          "check": "Does buying the shirts give the retailer control over the boiler?",
+          "takeaway": "The factory still controls the boiler.",
+          "review": "Reviewed"
+        },
+        {
+          "id": "T02",
+          "title": "Stock travels north",
+          "scene": "The retailer hires a haulier to take shirts from its supplier to Gurugram. The haulier drives its own diesel truck.",
+          "focus": "truck exhaust",
+          "perspectives": [
+            {
+              "id": "T02A",
+              "role": "Online retailer",
+              "question": "You report for the online retailer. Which scope covers the truck exhaust?",
+              "scope": 3,
+              "category": 4,
+              "why": "You buy inbound freight from a separate company.",
+              "ruleId": "R34"
+            },
+            {
+              "id": "T02B",
+              "role": "Haulier",
+              "question": "You report for the haulier. Which scope covers the truck exhaust?",
+              "scope": 1,
+              "category": null,
+              "why": "Your truck burns the diesel on this trip.",
+              "ruleId": "R1"
+            }
+          ],
+          "check": "Does paying for freight make the truck part of your fleet?",
+          "takeaway": "A freight contract leaves the haulier in charge of its truck.",
+          "review": "Reviewed"
+        },
+        {
+          "id": "T03",
+          "title": "A night in storage",
+          "scene": "A warehouse operator buys grid power to light its own Gurugram depot. The retailer pays for storage by the pallet and has no control over the building.",
+          "focus": "emissions from generating electricity for the lights",
+          "perspectives": [
+            {
+              "id": "T03A",
+              "role": "Warehouse operator",
+              "question": "You report for the warehouse operator. Which scope covers the emissions from generating electricity for the lights?",
+              "scope": 2,
+              "category": null,
+              "why": "You purchase and use electricity for lighting.",
+              "ruleId": "R2"
+            },
+            {
+              "id": "T03B",
+              "role": "Online retailer",
+              "question": "You report for the online retailer. Which scope covers the emissions from generating electricity for the lights?",
+              "scope": 3,
+              "category": 4,
+              "why": "Your share of depot lighting is part of the storage service you buy.",
+              "ruleId": "R34"
+            }
+          ],
+          "check": "Whose electricity bill is it?",
+          "takeaway": "The operator buys power. The retailer buys storage.",
+          "review": "Reviewed"
+        },
+        {
+          "id": "T04",
+          "title": "Delivery to Delhi",
+          "scene": "The retailer pays a courier to deliver the ₹799 shirt to Delhi. The courier owns and runs the diesel van.",
+          "focus": "van exhaust",
+          "perspectives": [
+            {
+              "id": "T04A",
+              "role": "Courier",
+              "question": "You report for the courier. Which scope covers the van exhaust?",
+              "scope": 1,
+              "category": null,
+              "why": "Your van burns diesel during delivery.",
+              "ruleId": "R1"
+            },
+            {
+              "id": "T04B",
+              "role": "Online retailer",
+              "question": "You report for the online retailer. Which scope covers the van exhaust?",
+              "scope": 3,
+              "category": 4,
+              "why": "You purchase delivery, so even this outbound trip belongs in Category 4.",
+              "ruleId": "R34"
+            }
+          ],
+          "check": "Does outbound always mean Category 9?",
+          "takeaway": "Check who contracted the courier. Here the seller did.",
+          "review": "Reviewed"
+        },
+        {
+          "id": "T05",
+          "title": "One size too small",
+          "scene": "The customer requests a return. The retailer books and pays a courier to collect the shirt in the courier’s own petrol van.",
+          "focus": "exhaust on the return trip",
+          "perspectives": [
+            {
+              "id": "T05A",
+              "role": "Online retailer",
+              "question": "You report for the online retailer. Which scope covers the exhaust on the return trip?",
+              "scope": 3,
+              "category": 4,
+              "why": "You purchase the collection service. The refund does not erase the trip.",
+              "ruleId": "R34"
+            },
+            {
+              "id": "T05B",
+              "role": "Courier",
+              "question": "You report for the courier. Which scope covers the exhaust on the return trip?",
+              "scope": 1,
+              "category": null,
+              "why": "You operate the collection van and burn the petrol.",
+              "ruleId": "R1"
+            }
+          ],
+          "check": "Does a return cancel the original trip’s emissions?",
+          "takeaway": "Both journeys used fuel. Account for each trip separately.",
+          "review": "Reviewed"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "title": "The ₹299 biryani",
+      "activities": [
+        {
+          "id": "B01",
+          "title": "Rice for lunch",
+          "scene": "A rice mill in Telangana burns diesel in its own grain dryer. A Hyderabad restaurant buys the dried rice directly from the mill.",
+          "focus": "dryer exhaust",
+          "perspectives": [
+            {
+              "id": "B01A",
+              "role": "Restaurant",
+              "question": "You report for the restaurant. Which scope covers the dryer exhaust?",
+              "scope": 3,
+              "category": 1,
+              "why": "Drying is part of producing the rice you purchase.",
+              "ruleId": "R31"
+            },
+            {
+              "id": "B01B",
+              "role": "Rice mill",
+              "question": "You report for the rice mill. Which scope covers the dryer exhaust?",
+              "scope": 1,
+              "category": null,
+              "why": "You burn fuel to dry the grain in your equipment.",
+              "ruleId": "R1"
+            }
+          ],
+          "check": "Does buying an ingredient make all its emissions direct?",
+          "takeaway": "The mill operates the dryer even when the restaurant orders a specific batch.",
+          "review": "Reviewed"
+        },
+        {
+          "id": "B02",
+          "title": "Under the handi",
+          "scene": "The restaurant burns LPG on its own stove to cook a ₹299 biryani. A bottled gas supplier sold the LPG directly to the restaurant.",
+          "focus": "emissions from burning LPG",
+          "perspectives": [
+            {
+              "id": "B02A",
+              "role": "Restaurant",
+              "question": "You report for the restaurant. Which scope covers the emissions from burning LPG?",
+              "scope": 1,
+              "category": null,
+              "why": "Your kitchen burns the gas. Buying fuel still leads to direct emissions when you use it.",
+              "ruleId": "R1"
+            },
+            {
+              "id": "B02B",
+              "role": "LPG supplier",
+              "question": "You report for the LPG supplier. Which scope covers the emissions from burning LPG?",
+              "scope": 3,
+              "category": 11,
+              "why": "The restaurant burns fuel you sold. That combustion belongs to the use of your product.",
+              "ruleId": "R311"
+            }
+          ],
+          "check": "Is buying gas the same as buying electricity?",
+          "takeaway": "With LPG, the flame is in the restaurant’s kitchen.",
+          "review": "Reviewed"
+        },
+        {
+          "id": "B03",
+          "title": "Keeping the raita cool",
+          "scene": "The restaurant buys grid electricity for its fridge. An office buys the catered lunch, including chilled raita, for a staff workshop.",
+          "focus": "emissions from generating power for the fridge",
+          "perspectives": [
+            {
+              "id": "B03A",
+              "role": "Office employer",
+              "question": "You report for the office employer. Which scope covers the emissions from generating power for the fridge?",
+              "scope": 3,
+              "category": 1,
+              "why": "The kitchen’s electricity contributes to the catering service you buy.",
+              "ruleId": "R31"
+            },
+            {
+              "id": "B03B",
+              "role": "Restaurant",
+              "question": "You report for the restaurant. Which scope covers the emissions from generating power for the fridge?",
+              "scope": 2,
+              "category": null,
+              "why": "You purchase the electricity and run the fridge in your kitchen.",
+              "ruleId": "R2"
+            }
+          ],
+          "check": "Does the customer buy electricity as part of the meal?",
+          "takeaway": "The office buys catering. The restaurant has the electricity account.",
+          "review": "Reviewed"
+        },
+        {
+          "id": "B04",
+          "title": "Packing lunch",
+          "scene": "A packaging company buys electricity to run its own presses. The restaurant purchases the disposable boxes for each meal.",
+          "focus": "emissions from generating press electricity",
+          "perspectives": [
+            {
+              "id": "B04A",
+              "role": "Box manufacturer",
+              "question": "You report for the box manufacturer. Which scope covers the emissions from generating press electricity?",
+              "scope": 2,
+              "category": null,
+              "why": "You purchase electricity for your production line.",
+              "ruleId": "R2"
+            },
+            {
+              "id": "B04B",
+              "role": "Restaurant",
+              "question": "You report for the restaurant. Which scope covers the emissions from generating press electricity?",
+              "scope": 3,
+              "category": 1,
+              "why": "Manufacturing the single-use boxes is part of your packaging purchase.",
+              "ruleId": "R31"
+            }
+          ],
+          "check": "Does using a box mean you operated the press?",
+          "takeaway": "The box arrives with a production history.",
+          "review": "Reviewed"
+        },
+        {
+          "id": "B05",
+          "title": "The office sends a rider",
+          "scene": "The office buys the meals at the restaurant counter and independently pays a courier for pickup. The restaurant pays no delivery charge. The courier runs its own petrol scooter.",
+          "focus": "scooter exhaust",
+          "perspectives": [
+            {
+              "id": "B05A",
+              "role": "Restaurant",
+              "question": "You report for the restaurant. Which scope covers the scooter exhaust?",
+              "scope": 3,
+              "category": 9,
+              "why": "The buyer arranges onward transport of your sold meals. You neither control nor purchase delivery.",
+              "ruleId": "R39"
+            },
+            {
+              "id": "B05B",
+              "role": "Courier",
+              "question": "You report for the courier. Which scope covers the scooter exhaust?",
+              "scope": 1,
+              "category": null,
+              "why": "Your scooter burns petrol while carrying the order.",
+              "ruleId": "R1"
+            }
+          ],
+          "check": "What if the restaurant paid the courier instead?",
+          "takeaway": "The restaurant would still report Scope 3, now under Category 4.",
+          "review": "Reviewed"
+        }
+      ]
+    },
+    {
+      "id": "H",
+      "title": "The rural health centre",
+      "activities": [
+        {
+          "id": "H01",
+          "title": "Lights in the clinic",
+          "scene": "A rural Odisha health centre buys grid electricity for its lights. Consider the portion supplied by a coal plant that the power producer operates.",
+          "focus": "emissions from burning coal for the lighting load",
+          "perspectives": [
+            {
+              "id": "H01A",
+              "role": "Health centre",
+              "question": "You report for the health centre. Which scope covers the emissions from burning coal for the lighting load?",
+              "scope": 2,
+              "category": null,
+              "why": "You consume purchased electricity. The producer burns the coal.",
+              "ruleId": "R2"
+            },
+            {
+              "id": "H01B",
+              "role": "Power producer",
+              "question": "You report for the power producer. Which scope covers the emissions from burning coal for the lighting load?",
+              "scope": 1,
+              "category": null,
+              "why": "You operate the plant where combustion takes place.",
+              "ruleId": "R1"
+            }
+          ],
+          "check": "Does distance from the power plant matter?",
+          "takeaway": "The key is who generates the power and who buys it.",
+          "review": "Reviewed"
+        },
+        {
+          "id": "H02",
+          "title": "A power cut",
+          "scene": "During a power cut, the centre runs its own backup generator on diesel bought directly from a fuel supplier.",
+          "focus": "generator exhaust",
+          "perspectives": [
+            {
+              "id": "H02A",
+              "role": "Fuel supplier",
+              "question": "You report for the fuel supplier. Which scope covers the generator exhaust?",
+              "scope": 3,
+              "category": 11,
+              "why": "The clinic burns the diesel you sold to it. That is direct use of your sold fuel.",
+              "ruleId": "R311"
+            },
+            {
+              "id": "H02B",
+              "role": "Health centre",
+              "question": "You report for the health centre. Which scope covers the generator exhaust?",
+              "scope": 1,
+              "category": null,
+              "why": "Your generator burns diesel on site to make power.",
+              "ruleId": "R1"
+            }
+          ],
+          "check": "Is all electricity use Scope 2?",
+          "takeaway": "Here the centre generates its own electricity. Count the fuel combustion once.",
+          "review": "Reviewed"
+        },
+        {
+          "id": "H03",
+          "title": "The vaccine fridge",
+          "scene": "Grid power returns. The centre buys electricity to run a vaccine fridge it bought new from the manufacturer this year. Consider only electricity used during operation.",
+          "focus": "emissions from generating the fridge’s electricity",
+          "perspectives": [
+            {
+              "id": "H03A",
+              "role": "Health centre",
+              "question": "You report for the health centre. Which scope covers the emissions from generating the fridge’s electricity?",
+              "scope": 2,
+              "category": null,
+              "why": "You buy grid power to operate the fridge.",
+              "ruleId": "R2"
+            },
+            {
+              "id": "H03B",
+              "role": "Fridge manufacturer",
+              "question": "You report for the fridge manufacturer. Which scope covers the emissions from generating the fridge’s electricity?",
+              "scope": 3,
+              "category": 11,
+              "why": "Your sold fridge needs electricity. This use contributes to its expected lifetime emissions for the year of sale.",
+              "ruleId": "R311"
+            }
+          ],
+          "check": "Is one day’s power the entire manufacturer estimate?",
+          "takeaway": "The manufacturer estimates lifetime use for units sold that year. This day is one part.",
+          "review": "Reviewed"
+        },
+        {
+          "id": "H04",
+          "title": "Supplies arrive",
+          "scene": "The centre hires an independent carrier to bring dressings from its direct supplier in Bhubaneswar. The carrier operates its own diesel van.",
+          "focus": "delivery van exhaust",
+          "perspectives": [
+            {
+              "id": "H04A",
+              "role": "Carrier",
+              "question": "You report for the carrier. Which scope covers the delivery van exhaust?",
+              "scope": 1,
+              "category": null,
+              "why": "You run the van that burns diesel.",
+              "ruleId": "R1"
+            },
+            {
+              "id": "H04B",
+              "role": "Health centre",
+              "question": "You report for the health centre. Which scope covers the delivery van exhaust?",
+              "scope": 3,
+              "category": 4,
+              "why": "You pay a carrier to move purchased supplies from your direct supplier to the clinic.",
+              "ruleId": "R34"
+            }
+          ],
+          "check": "Should delivery go in the same category as making the dressings?",
+          "takeaway": "Separate this inbound trip from the production of the dressings.",
+          "review": "Reviewed"
+        },
+        {
+          "id": "H05",
+          "title": "Solar panels for the roof",
+          "scene": "The centre buys rooftop panels and records them as a fixed asset. The panel maker buys electricity to assemble the units at its factory. Focus on manufacturing before installation.",
+          "focus": "emissions from generating assembly electricity",
+          "perspectives": [
+            {
+              "id": "H05A",
+              "role": "Health centre",
+              "question": "You report for the health centre. Which scope covers the emissions from generating assembly electricity?",
+              "scope": 3,
+              "category": 2,
+              "why": "You acquire a long-lived asset. Include its production emissions in the acquisition year.",
+              "ruleId": "R32"
+            },
+            {
+              "id": "H05B",
+              "role": "Panel manufacturer",
+              "question": "You report for the panel manufacturer. Which scope covers the emissions from generating assembly electricity?",
+              "scope": 2,
+              "category": null,
+              "why": "You buy and consume the power that runs your assembly equipment.",
+              "ruleId": "R2"
+            }
+          ],
+          "check": "Does clean power later cancel manufacturing emissions?",
+          "takeaway": "Manufacturing and electricity generation during use are separate stages.",
+          "review": "Reviewed"
+        }
+      ]
+    }
+  ]
+}
